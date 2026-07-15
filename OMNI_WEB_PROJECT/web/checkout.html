@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - MutiaraShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="glass-header">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none;"><span class="gradient-text">MutiaraShop</span></a>
+        </div>
+        <a href="cart.html" style="color: #94a3b8; text-decoration: none;">Kembali ke Keranjang</a>
+    </header>
+
+    <main class="container" style="max-width: 600px;">
+        <section class="hero" style="margin: 2rem 0;">
+            <h1 style="font-size: 2.5rem;">Pembayaran <span>Aman</span></h1>
+        </section>
+
+        <div id="checkoutForm" class="glass-panel" style="padding: 2rem; border-radius: 16px;">
+            <h3 style="margin-bottom: 1.5rem;">Informasi Pengiriman</h3>
+            
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <input type="text" id="namaLengkap" placeholder="Nama Lengkap" style="padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: white;" required>
+                <input type="text" placeholder="Alamat Lengkap" style="padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: white;" required>
+                <select style="padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: white;">
+                    <option style="color: black;">Metode Pembayaran</option>
+                    <option style="color: black;">Kartu Kredit</option>
+                    <option style="color: black;">Transfer Bank (BCA/Mandiri)</option>
+                    <option style="color: black;">E-Wallet (GoPay/OVO)</option>
+                </select>
+                
+                <div style="margin-top: 1rem; border-top: 1px solid var(--glass-border); padding-top: 1rem; text-align: right;">
+                    <button id="payBtn" class="glow-btn" style="background: var(--primary); padding: 1rem 2rem; width: 100%; font-size: 1.1rem;">Bayar Sekarang</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="loadingMsg" class="glass-panel hidden" style="padding: 3rem 2rem; border-radius: 16px; text-align: center; display: none;">
+            <div class="spinner" style="font-size: 3rem; margin-bottom: 1rem;">⏳</div>
+            <h2 style="color: #60a5fa; margin-bottom: 1rem;">Menghubungi Bank Server...</h2>
+            <p style="color: #94a3b8;">Mohon tunggu, jangan tutup halaman ini.</p>
+        </div>
+
+        <div id="successMsg" class="glass-panel hidden" style="padding: 3rem 2rem; border-radius: 16px; text-align: center; display: none;">
+            <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+            <h2 style="color: #10b981; margin-bottom: 1rem;">Pembayaran Berhasil!</h2>
+            <p style="color: #94a3b8; margin-bottom: 2rem;">Terima kasih telah berbelanja di MutiaraShop. Pesanan Anda sedang diproses oleh backend (MySQL & Elasticsearch sinkronisasi stok).</p>
+            <a href="index.html" class="glow-btn" style="text-decoration: none; display: inline-block; background: var(--primary);">Kembali ke Beranda</a>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const payBtn = document.getElementById('payBtn');
+            const checkoutForm = document.getElementById('checkoutForm');
+            const successMsg = document.getElementById('successMsg');
+            const loadingMsg = document.getElementById('loadingMsg');
+            const cart = JSON.parse(localStorage.getItem('mutiarashop_cart') || '[]');
+            
+            payBtn.addEventListener('click', async () => {
+                if (!document.getElementById('namaLengkap').value) {
+                    alert("Mohon isi Nama Lengkap!");
+                    return;
+                }
+                
+                checkoutForm.style.display = 'none';
+                loadingMsg.style.display = 'block';
+                
+                try {
+                    const cartItems = cart.map(item => ({
+                        id: item.id,
+                        qty: item.qty
+                    }));
+                    
+                    const response = await fetch('/api/checkout', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(cartItems)
+                    });
+                    
+                    if (!response.ok) {
+                        throw new Error('Checkout failed');
+                    }
+                    
+                    loadingMsg.style.display = 'none';
+                    localStorage.removeItem('mutiarashop_cart');
+                    successMsg.style.display = 'block';
+                } catch (error) {
+                    loadingMsg.style.display = 'none';
+                    checkoutForm.style.display = 'block';
+                    alert('Gagal melakukan checkout: ' + error.message);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

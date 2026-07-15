@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keranjang Belanja - MutiaraShop</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="glass-header">
+        <div class="logo">
+            <a href="index.html" style="text-decoration: none;"><span class="gradient-text">MutiaraShop</span></a>
+        </div>
+        <a href="index.html" style="color: #94a3b8; text-decoration: none;">Kembali ke Beranda</a>
+    </header>
+
+    <main class="container">
+        <section class="hero" style="margin: 2rem 0;">
+            <h1 style="font-size: 2.5rem;">Keranjang <span>Belanja</span></h1>
+        </section>
+
+        <div class="glass-panel" style="padding: 2rem; border-radius: 16px;">
+            <div id="cartItems" style="margin-bottom: 2rem;">
+                <!-- Cart items injected here -->
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                <h3 style="font-size: 1.5rem;">Total: <span id="cartTotal" class="gradient-text">$0.00</span></h3>
+                <button id="checkoutBtn" class="glow-btn" style="background: var(--accent); padding: 0.8rem 2rem;">Lanjut ke Pembayaran (Checkout)</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalEl = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            let cart = JSON.parse(localStorage.getItem('mutiarashop_cart')) || [];
+            
+            function renderCart() {
+                cartItemsContainer.innerHTML = '';
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p style="color: #94a3b8;">Keranjang Anda masih kosong.</p>';
+                    cartTotalEl.textContent = '$0.00';
+                    checkoutBtn.style.display = 'none';
+                    return;
+                }
+                
+                checkoutBtn.style.display = 'block';
+                let total = 0;
+                
+                cart.forEach((item, index) => {
+                    total += item.price * item.qty;
+                    const el = document.createElement('div');
+                    el.style = 'display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(0,0,0,0.2); border-radius: 8px; margin-bottom: 1rem;';
+                    el.innerHTML = `
+                        <div>
+                            <h4 style="font-size: 1.1rem; margin-bottom: 0.5rem;">${item.name}</h4>
+                            <span class="price-tag" style="margin-top: 0;">$${item.price.toFixed(2)} x ${item.qty}</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <strong style="font-size: 1.2rem;">$${(item.price * item.qty).toFixed(2)}</strong>
+                            <button onclick="removeItem(${index})" style="background: #ef4444; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer;">Hapus</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(el);
+                });
+                
+                cartTotalEl.textContent = '$' + total.toFixed(2);
+            }
+            
+            window.removeItem = (index) => {
+                cart.splice(index, 1);
+                localStorage.setItem('mutiarashop_cart', JSON.stringify(cart));
+                renderCart();
+            };
+            
+            checkoutBtn.addEventListener('click', () => {
+                window.location.href = 'checkout.html';
+            });
+            
+            renderCart();
+        });
+    </script>
+</body>
+</html>

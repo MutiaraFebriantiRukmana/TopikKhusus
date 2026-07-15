@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MutiaraShop - Premium Gadgets</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="glass-header">
+        <div class="logo">
+            <span class="gradient-text">MutiaraShop</span>
+        </div>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari gadget terbaru...">
+            <button id="searchBtn">Search</button>
+            <a href="cart.html" style="text-decoration: none; position: relative; margin-left: 1rem; padding: 0.5rem; color: white; display: flex; align-items: center; justify-content: center; background: rgba(59, 130, 246, 0.2); border-radius: 50%;">
+                🛒
+                <span id="cartBadge" style="position: absolute; top: -5px; right: -5px; background: #ef4444; color: white; font-size: 0.75rem; font-weight: bold; padding: 0.1rem 0.4rem; border-radius: 50%;">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Temukan <span>Gadget Impianmu</span></h1>
+            <p>Toko elektronik terpercaya dengan jaminan kualitas terbaik.</p>
+        </section>
+
+        <!-- Product Grid -->
+
+        <section id="resultsSection" class="results-grid hidden">
+            <!-- Products will be injected here -->
+        </section>
+
+        <!-- Product Modal -->
+        <div id="productModal" class="modal hidden">
+            <div class="modal-content glass-panel" style="max-width: 900px; display: flex; gap: 2rem; flex-wrap: wrap;">
+                <span class="close-btn">&times;</span>
+                
+                <!-- Left Column (Product Image & Info) -->
+                <div style="flex: 1; min-width: 300px;">
+                    <div style="background: rgba(0,0,0,0.4); height: 250px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; border: 1px solid var(--glass-border);">
+                        <span style="font-size: 4rem;">📦</span>
+                    </div>
+                    <h2 id="modalProductName" class="gradient-text" style="font-size: 2rem;">Product Name</h2>
+                    <span id="modalProductPrice" class="price-tag" style="font-size: 1.5rem; margin-bottom: 1rem;">$0.00</span>
+                    <div style="margin-top: 1rem;">
+                        <h4 style="color: #60a5fa; margin-bottom: 0.5rem;">Spesifikasi Produk</h4>
+                        <p id="modalProductDesc" class="desc" style="font-size: 0.95rem; margin-bottom: 1.5rem; color: #94a3b8; line-height: 1.6;">Deskripsi produk...</p>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                        <button id="addToCartBtn" class="glow-btn" style="background: var(--primary); flex: 1;">Masukkan Keranjang</button>
+                        <button id="buyNowBtn" class="glow-btn" style="background: var(--accent); flex: 1;">Beli Sekarang</button>
+                    </div>
+                </div>
+                
+                <!-- Right Column (Reviews & AI) -->
+                <div class="reviews-section" style="flex: 1; min-width: 300px; max-height: 500px; overflow-y: auto; padding-right: 1rem;">
+                    <h3 style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="color: #fbbf24;">★</span> Ulasan Pembeli
+                    </h3>
+                    <div id="reviewsList" class="reviews-list"></div>
+                    
+                    <div class="ai-summary" style="margin-top: 1.5rem;">
+                        <button id="aiSummarizeBtn" class="glow-btn" style="background: linear-gradient(45deg, #4f46e5, #ec4899);">✨ Ringkasan Cerdas (AI)</button>
+                        <div id="aiSummaryText" class="hidden" style="margin-top: 1rem; padding: 1.5rem; background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1)); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; font-style: italic; line-height: 1.6; color: #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
